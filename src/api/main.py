@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -39,6 +40,12 @@ class _AppState:
             df, inv_list = load_or_create_dataset()
             self.df = df
             self.inventory = {item["SKU_ID"]: dict(item) for item in inv_list}
+            cache_file = Path(__file__).resolve().parents[2] / "data" / "processed" / "forecasts_cache.json"
+            if cache_file.exists() and not self.forecasts_cache:
+                try:
+                    self.forecasts_cache = json.loads(cache_file.read_text(encoding="utf-8-sig"))
+                except Exception:
+                    pass
 
     def get_forecast(
         self,

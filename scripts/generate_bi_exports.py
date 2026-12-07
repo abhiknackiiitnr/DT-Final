@@ -67,6 +67,10 @@ def main() -> None:
     with open(exports_dir / "portfolio_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
+    cache_path = PROJECT_ROOT / "data" / "processed" / "forecasts_cache.json"
+    with open(cache_path, "w", encoding="utf-8") as f:
+        json.dump(forecasts, f)
+
     print("Portfolio Summary:")
     print(json.dumps(summary, indent=2))
     print("\nModel Averages:")
