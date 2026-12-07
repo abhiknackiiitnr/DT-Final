@@ -1,0 +1,11 @@
+sku_id,sku_name,category,supplier,champion_model,on_hand_units,in_transit_units,inventory_position,lead_time_weeks,avg_weekly_forecast,lead_time_demand,safety_stock,reorder_point,eoq,days_of_supply,stockout_risk_pct,status,trigger_po,recommended_order_qty,estimated_po_value_usd,service_level_target
+WM-S01-D01,Organic Pantry Staples Pack,Grocery,Heartland Foods Co.,Holt-Winters,1486,572,2058,2,1477.3,2382.1,211,2594,1977,9.8,99.9,CRITICAL_REORDER,True,2520,38278.8,0.98
+WM-S01-D02,4K Smart Home Hub,Electronics,Apex Tech Logistics,XGBoost,1758,0,1758,3,393.4,964.2,58,1023,414,31.3,0.0,HEALTHY,False,0,0.0,0.95
+WM-S01-D03,All-Season Fleece Jacket,Apparel,Pacific Textile Group,Holt-Winters,1279,0,1279,3,758.7,1790.9,99,1890,1013,11.8,100.0,CRITICAL_REORDER,True,1630,48508.8,0.95
+WM-S02-D01,Premium Coffee & Beverage Case,Grocery,Heartland Foods Co.,Holt-Winters,762,693,1455,1,1853.0,1407.5,167,1575,1938,5.5,27.9,AUTO_REORDER,True,2060,40870.4,0.98
+WM-S02-D02,Wireless Noise-Canceling Earbuds,Electronics,Apex Tech Logistics,Holt-Winters,2925,0,2925,3,582.2,1413.6,79,1493,652,35.2,0.0,HEALTHY,False,0,0.0,0.95
+WM-S02-D03,Holiday Thermal Bedding Set,Home & Seasonal,Midwest Home Goods,PyTorch-LSTM,788,0,788,2,520.1,853.2,86,940,726,10.6,90.8,CRITICAL_REORDER,True,880,34918.4,0.96
+WM-S03-D01,Family-Size Breakfast Cereal,Grocery,Heartland Foods Co.,Holt-Winters,1218,812,2030,1,2295.5,1613.1,225,1839,3238,6.2,0.0,HEALTHY,False,0,0.0,0.98
+WM-S03-D02,Countertop Air Fryer Pro,Home & Kitchen,Midwest Home Goods,Holt-Winters,3125,0,3125,4,394.0,1521.5,64,1586,464,55.5,0.0,HEALTHY,False,0,0.0,0.95
+WM-S04-D01,Household Cleaning Bundle,Consumables,CleanSweep Supply,Holt-Winters,2994,0,2994,2,1411.3,2119.1,176,2296,1808,14.8,0.0,HEALTHY,False,0,0.0,0.97
+WM-S04-D03,Winter Parka & Outerwear,Apparel,Pacific Textile Group,XGBoost,939,147,1086,4,437.2,1480.1,75,1556,547,17.4,100.0,CRITICAL_REORDER,True,1020,60078.0,0.95

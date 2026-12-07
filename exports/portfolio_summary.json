@@ -1,0 +1,13 @@
+{
+  "total_skus": 10,
+  "critical_reorders": 4,
+  "auto_reorders": 1,
+  "healthy_skus": 5,
+  "total_pos_triggered": 5,
+  "total_po_units": 8110,
+  "total_po_value_usd": 222654.4,
+  "avg_champion_wape_pct": 7.06,
+  "baseline_hw_wape_pct": 7.6,
+  "forecast_accuracy_pct": 92.94,
+  "projected_working_capital_freed_usd": 68243.0
+}
