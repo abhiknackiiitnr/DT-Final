@@ -215,16 +215,15 @@ def build_deck() -> None:
     p3.font.color.rgb = RGBColor(148, 163, 184)
     p3.space_before = Pt(36)
     _add_notes(s1, (
-        "[0:00 - 1:00 | 60s | Opening Hook]\n"
-        "Good morning/afternoon everyone. Thank you for your time today.\n\n"
-        "Every week in retail, supply chain leaders lose millions of dollars on two completely opposite mistakes—"
-        "occurring at the exact same time, often in the exact same warehouse. On one aisle, a high-velocity item stocks out "
-        "right before a holiday surge, costing revenue and customer trust. Two aisles over, slow-moving inventory sits stacked "
-        "to the ceiling, locking up working capital until it has to be cleared out at a steep markdown.\n\n"
-        "Today, I'm excited to walk you through our AI-Driven Demand Forecasting and Automated Supply Planning system—a fully "
-        "runnable, containerized Proof-of-Concept built on Walmart Retail Sales data. Over the next fifteen minutes, we'll focus "
-        "on two things: the system design choices that make this architecture reliable in production, and the measurable business "
-        "value of moving from reactive spreadsheets to autonomous inventory replenishment."
+        "[0:00 - 1:00 | 1 min | Opening with Supermarket Example]\n"
+        "Good morning / Good afternoon everyone. Thank you for being here today.\n\n"
+        "Imagine walking into a big supermarket right before Christmas. You go to buy a popular coffee maker, and the shelf is completely "
+        "empty—the store lost a sale, and you walk out unhappy. Then you walk one aisle over, and see hundreds of summer beach chairs "
+        "stacked to the ceiling with a huge '50% OFF' sign—because the store ordered way too many.\n\n"
+        "Every week, retailers lose millions from these two mistakes happening at the exact same time: running out of fast-selling items, "
+        "and buying too much of slow-selling items.\n\n"
+        "Today, I'm sharing our AI-Driven Demand Forecasting and Automated Supply Planning project—a complete, working system running in "
+        "Docker on Walmart sales patterns that predicts what customers will buy and prepares supplier orders automatically."
     ))
 
     # Slide 2: Business Problem & Opportunity
@@ -237,17 +236,16 @@ def build_deck() -> None:
         ("Our Objective", "Unify probabilistic ML forecasting with automated Safety Stock, ROP, and EOQ optimization via a live FastAPI Control Tower."),
     ], font_size=17)
     _add_notes(s2, (
-        "[1:00 - 2:30 | 90s | Business Problem]\n"
-        "Let's start with why traditional replenishment breaks down.\n\n"
-        "Most legacy ERP systems still rely on static heuristics—rules like 'keep two weeks of trailing average sales as safety stock.' "
-        "That rule looks reasonable during a quiet week in April. But retail demand isn't flat. When you hit 52-week annual seasonality, "
-        "promotional markdown events, or Q4 Thanksgiving and Christmas spikes, trailing averages are always looking in the rearview mirror. "
-        "Before a peak, a trailing average under-orders and causes stockouts. Right after a peak, that same trailing average over-orders "
-        "and leaves you bloated with excess stock.\n\n"
-        "To compensate, supply planners spend over 70% of their week manually exporting CSVs, overriding numbers in spreadsheets, and "
-        "chasing purchase orders—leaving almost no time for strategic supplier management.\n\n"
-        "Our objective was clear: replace static rules with a closed-loop decision engine that forecasts demand probabilistically and "
-        "translates forecast uncertainty directly into automated, financially optimal Purchase Orders."
+        "[1:00 - 2:30 | 1.5 min | Why Old Systems Fail (100 -> 500 -> 50 Example)]\n"
+        "Why do traditional inventory systems get this wrong? Imagine managing one product in a supermarket:\n"
+        "- Normal weeks: you sell 100 units.\n"
+        "- Christmas week: sales jump to 500 units.\n"
+        "- After Christmas: sales drop to 50 units.\n\n"
+        "Older ERP software uses fixed rules based on past averages—like 'keep 2 weeks of past sales.' Because it only looks backward:\n"
+        "- Before Christmas, it sees normal weeks, orders 100 units, and shelves go empty.\n"
+        "- After Christmas, it sees the 500-unit holiday week, orders way too much, and packs the warehouse with extra stock.\n\n"
+        "Because the software can't adapt, human planners spend 70% of their 40-hour week (~28 hours) fixing numbers in Excel instead of "
+        "negotiating better supplier deals. Traditional systems force humans to adapt to software limits; our AI makes the software adapt to business changes."
     ))
 
     # Slide 3: Executive Impact Snapshot
@@ -262,16 +260,16 @@ def build_deck() -> None:
         ("Proactive Risk Mitigation", "Identified 4 critical stockout risks before depletion, triggering automated POs aligned with MOQ and EOQ."),
     ], font_size=15)
     _add_notes(s3, (
-        "[2:30 - 4:00 | 90s | Executive Impact Snapshot]\n"
-        "Here are the actual, observed numbers from our 10-SKU Walmart Store-Department pilot across a 143-week history.\n\n"
-        "1. Far left: 92.94% portfolio forecast accuracy—a WAPE of just 7.06% on a strict 12-week holdout backtest. Importantly, our "
-        "automated tournament beat every single standalone model we tested.\n"
-        "2. Second: out of 10 monitored SKUs across Grocery, Electronics, Apparel, and Home, the engine automatically flagged 5 SKUs "
-        "requiring immediate replenishment—4 critical stockout risks where inventory would have depleted before supplier delivery, and "
-        "1 automated safety-stock reorder.\n"
-        "3. Third: the engine generated 8,110 units of recommended orders totaling $222,654 in PO value, pre-validated against supplier MOQs and EOQ.\n"
-        "4. Fourth—the CFO metric: by right-sizing safety stock dynamically instead of holding static two-week buffers on stable SKUs, "
-        "the system projects $68,243 in freed working capital across just these 10 SKUs (~14% reduction in unproductive inventory)."
+        "[2:30 - 4:00 | 1.5 min | 10-SKU Pilot Results with Simple Examples]\n"
+        "Does our AI actually make better buying decisions and save money? Here are the results from our 10-product Walmart pilot (143 weeks):\n\n"
+        "1. 92.94% Forecast Accuracy (7.06% WAPE): Practically, if Walmart sold 10,000 units, our predictions were off by only 706 units across "
+        "the 12-week test—beating every standalone model.\n"
+        "2. 5 of 10 Auto-POs Triggered: Imagine 100 shampoo bottles left, 10-day supplier delivery, and 150 bottles of expected demand. Before "
+        "shelves empty, our AI spotted 5 items needing orders early (including 4 critical stockouts).\n"
+        "3. $222,654 Automated PO Value: Obeying supplier Minimum Order Quantities (MOQ) and cost-saving batch sizes (EOQ), it prepared 8,110 units "
+        "of orders worth $222,654. (Note: this is the value of inventory ordered, not money saved.)\n"
+        "4. $68,243 Working Capital Freed: If we normally keep 1,000 safety-stock boxes, and AI proves 700 is enough, we don't tie up cash in 300 "
+        "extra boxes. Across 10 pilot items, that freed $68,243 in cash (~14% less extra inventory)."
     ))
 
     # Slide 4: End-to-End System Architecture
@@ -308,16 +306,15 @@ def build_deck() -> None:
         ("Why FastAPI + CI/CD?", "Sub-50ms REST inference, OpenAPI contracts for ERP integration, and GitHub Actions + Docker for production readiness."),
     ], font_size=15)
     _add_notes(s4, (
-        "[4:00 - 5:45 | 105s | System Architecture & Design Choices]\n"
-        "When designing this system, we avoided building a fragile, notebook-only experiment and structured four decoupled production layers:\n\n"
-        "Layer 1 (Data & Feature Layer): Ingests 143 weeks of Walmart store-department demand alongside holiday flags, markdowns, fuel prices, "
-        "CPI, and temperature, wrapped in a Darts-inspired TimeSeries abstraction.\n"
-        "Layer 2 (ML Tournament): Rather than betting the catalog on one algorithm, we run statistical Holt-Winters, gradient-boosted XGBoost, "
-        "and deep learning PyTorch LSTM in parallel.\n"
-        "Layer 3 (Auto-Reorder OR Engine): Our most important design choice. Most ML projects stop at a forecast line. We coupled ML directly "
-        "to inventory math—taking P10, P50, and P90 intervals to compute dynamic Safety Stock, ROP, and EOQ automatically.\n"
-        "Layer 4 (Delivery & BI): Served via a containerized FastAPI microservice (<50ms cached latency) powering both our Web Control Tower "
-        "and a live CSV/JSON connector for Power BI and Tableau, backed by GitHub Actions CI/CD."
+        "[4:00 - 5:45 | 1m 45s | 4-Stage Automated Inventory Manager]\n"
+        "Think of our architecture as an automated inventory manager working in 4 connected stages:\n\n"
+        "Stage 1 prepares data: Loads 143 weeks of sales. Past sales alone don't explain WHY sales jumped (e.g., a $20 item discounted 25% to $15). "
+        "So we add holidays, price markdowns, weather, and fuel prices into a Darts-style TimeSeries—an ordered weekly timeline.\n"
+        "Stage 2 predicts demand: Milk sells steadily, ice cream peaks in summer, electronics jump on discounts. Three models compete (Holt-Winters, "
+        "XGBoost, PyTorch LSTM) and we pick a Champion-per-SKU.\n"
+        "Stage 3 decides order sizes: Converts predictions straight into Safety Stock, Reorder Point, and Economic Order Quantity.\n"
+        "Stage 4 delivers decisions: Packaged in Docker + FastAPI (<50ms response), feeding our live Web Control Tower and Power BI/Tableau exports, "
+        "with GitHub Actions CI/CD testing every code update."
     ))
 
     # Slide 5: Multi-Model Forecasting Benchmark
@@ -331,15 +328,14 @@ def build_deck() -> None:
         ("Tournament Gain", "Combining them drops portfolio WAPE to 7.06%."),
     ], font_size=14)
     _add_notes(s5, (
-        "[5:45 - 7:30 | 105s | Multi-Model Forecasting Tournament]\n"
-        "In retail supply chains, there is no 'one-size-fits-all' forecasting algorithm. Breakfast cereal behaves nothing like a 4K Smart Home Hub.\n\n"
-        "Look at the 12-week out-of-sample holdout benchmark on the left (lower WAPE is better):\n"
-        "- Holt-Winters averaged 7.60% WAPE and won 7 of 10 SKUs. On steady seasonal staples like the Countertop Air Fryer (3.23% WAPE), "
-        "52-week multiplicative seasonality is fast, interpretable, and hard to beat.\n"
-        "- XGBoost averaged 8.32% overall, BUT decisively beat Holt-Winters on 2 SKUs (Electronics & Winter Outerwear), cutting error from "
-        "9.51% down to 7.19% by capturing non-linear promotional markdowns and holiday interactions.\n"
-        "- PyTorch LSTM won on volatile Holiday Thermal Bedding (9.01% vs 11.42% HW) while producing Monte Carlo Dropout uncertainty paths.\n\n"
-        "By automating a per-SKU backtest tournament, our Champion Selector drops portfolio WAPE to 7.06%."
+        "[5:45 - 7:30 | 1m 45s | Why 3 Models? (Coach Analogy)]\n"
+        "Imagine hiring one coach to train swimmers, runners, and chess players—no single specialist is best at everything. Products are the same.\n\n"
+        "We hid the last 12 weeks of real sales and tested all 3 models head-to-head:\n"
+        "- Holt-Winters (7.60% avg error, won 7/10): Great for steady yearly patterns like Cereal or our Air Fryer (just 3.23% error).\n"
+        "- XGBoost (8.32% avg error, won 2/10): Holt-Winters can't read discount tags, but XGBoost trees can! On the 4K Smart Home Hub, it cut "
+        "error from 9.51% down to 7.19%, and also won on Winter Parkas.\n"
+        "- PyTorch LSTM (9.61% avg error, won 1/10): Won on volatile Holiday Bedding, beating Holt-Winters (9.01% vs 11.42%).\n\n"
+        "Picking the winning model per product drops total error to 7.06%—better than any model alone."
     ))
 
     # Slide 6: Probabilistic Forecasting (P10/P50/P90)
@@ -352,15 +348,16 @@ def build_deck() -> None:
         ("Direct OR Coupling", "Lead-time sigma is derived from (P90 - P50) / 1.2816 and fed straight into Safety Stock."),
     ], font_size=14)
     _add_notes(s6, (
-        "[7:30 - 9:00 | 90s | Probabilistic Forecasting]\n"
-        "Here is a critical supply chain truth: you don't stock out at the average; you stock out in the tail.\n\n"
-        "If an ML model tells a planner 'You will sell 1,400 units next week,' the planner still doesn't know whether demand could swing "
-        "to 1,450 or spike to 1,900. Without uncertainty bounds, planners revert to guesswork.\n\n"
-        "Every model in our pipeline outputs a full probabilistic fan—P10, P50, and P90—over 12 weeks, shown here for Organic Pantry Staples. "
-        "Notice how the uncertainty band widens naturally further into the future.\n\n"
-        "We use that spread mathematically: dividing (P90 - P50) by 1.2816 (the 90th-percentile normal z-score) extracts a calibrated weekly "
-        "demand standard deviation over the supplier's exact lead time. Ahead of volatile holidays, safety stock expands automatically; "
-        "in stable weeks, it contracts to free up cash."
+        "[7:30 - 9:00 | 1.5 min | Why Predict a Range? (1,400 Steady vs Stormy Example)]\n"
+        "Suppose I tell a store manager: 'Next week you will sell 1,400 grocery packs.' Think of two situations:\n"
+        "- Situation A: Sales are super steady—always 1,380 to 1,420. You barely need extra safety stock.\n"
+        "- Situation B: A holiday storm is coming—sales could be 1,000 or spike to 1,900! Stocking only 1,400 means empty shelves.\n\n"
+        "A single average line hides that risk. So we predict 3 lines (the green fan):\n"
+        "- P50: Most likely middle forecast.\n"
+        "- P10: Quiet low-demand case.\n"
+        "- P90: Busy high-demand spike case.\n\n"
+        "The fan widens further out because week-12 is harder to predict than week-1. Measuring the gap (P90 - P50) grows safety stock "
+        "automatically before risky holidays and shrinks it in calm weeks to save cash."
     ))
 
     # Slide 7: Automated Supply Planning & Reorder Engine
@@ -374,15 +371,15 @@ def build_deck() -> None:
         ("One-Click Execution", "Planners approve POs in the Control Tower, updating in-transit inventory live."),
     ], font_size=14)
     _add_notes(s7, (
-        "[9:00 - 10:45 | 105s | Auto-Reorder Engine]\n"
-        "Slide 7 shows our Auto-Reorder Engine across all 10 SKUs.\n\n"
-        "For every SKU, the engine combines lead-time forecast distributions with operational parameters: lead times of 1–4 weeks, target "
-        "service levels of 95%–98%, 22% annual holding cost, $85 fixed order cost, and supplier Minimum Order Quantities.\n\n"
-        "It computes Dynamic Safety Stock, Reorder Point (lead-time demand + safety stock), and Economic Order Quantity rounded to case multiples, "
-        "then classifies every SKU into 3 actionable tiers:\n"
-        "- Red (CRITICAL_REORDER, 4 SKUs): Inventory position is below expected lead-time demand (>90% stockout risk). Winter Parka triggers a $60,078 PO.\n"
-        "- Amber (AUTO_REORDER, 1 SKU): Premium Coffee dipped into its safety buffer (27.9% risk), triggering a routine 2,060-unit PO.\n"
-        "- Green (HEALTHY, 5 SKUs): Zero action needed—preventing unnecessary capital lockup."
+        "[9:00 - 10:45 | 1m 45s | Auto-Reorder Engine (Car Gas Warning Light Analogy)]\n"
+        "Think of refilling gas in your car: you don't wait for zero—you refill when the warning light turns on.\n\n"
+        "Our engine calculates two numbers per product:\n"
+        "1. Reorder Point ('warning light'): Expected sales during delivery wait + AI Safety Stock (e.g., 2 weeks * 1,200/wk + 200 safety = 2,600).\n"
+        "2. Order Quantity: Uses EOQ to balance the $85 order fee vs 22% yearly storage cost, while respecting supplier MOQ (never ordering 50 if minimum box is 100).\n\n"
+        "Traffic-light colors across our 10 products:\n"
+        "- Red (CRITICAL_REORDER, 4 items): Stock won't last until the truck arrives (>90% risk)—like Winter Parkas ($60,078 urgent order).\n"
+        "- Yellow (AUTO_REORDER, 1 item): Coffee dipped into its safety cushion (routine 2,060-unit order).\n"
+        "- Green (HEALTHY, 5 items): Plenty of stock—orders $0 to prevent overstock."
     ))
 
     # Slide 8: Live Control Tower & BI Integration
@@ -395,14 +392,13 @@ def build_deck() -> None:
         ("Automated CI/CD & Docker", "GitHub Actions runs pytest unit/API tests and validates Docker builds on every commit."),
     ], font_size=16)
     _add_notes(s8, (
-        "[10:45 - 12:30 | 105s | Control Tower, FastAPI & BI Demo]\n"
-        "[Optional Demo Cue: Switch briefly to http://localhost:8080/ to show SKU switching & 'Approve PO']\n\n"
-        "Architecture only delivers value if business users adopt it, so we built tailored interfaces over one Dockerized FastAPI service:\n"
-        "1. Operational Planners: Our Web Control Tower provides KPI cards, interactive 12-week P10/P50/P90 fan charts, model benchmarks, "
-        "and one-click PO approval that updates in-transit inventory and recalculates stockout risk in <50ms.\n"
-        "2. ERP / IT Integration: 7 Pydantic-validated REST endpoints documented via Swagger (/docs) for SAP or NetSuite webhook integration.\n"
-        "3. Executive Analytics: /api/v1/analytics/bi-export?format=csv streams directly into Power BI or Tableau with ready-to-use DAX measures. "
-        "Every commit is gated by GitHub Actions CI/CD running pytest and Docker builds."
+        "[10:45 - 12:30 | 1m 45s | Control Tower, FastAPI & Power BI]\n"
+        "[Optional Demo: Open http://localhost:8080/ -> pick a SKU -> click 'Approve PO']\n\n"
+        "Even smart AI fails if people need Python code to use it. Our Docker container connects to 3 everyday tools:\n"
+        "1. Supply Planners (Web Control Tower): One-click 'Approve PO' button. Clicking Approve on Organic Pantry Staples moves 2,520 ordered "
+        "units into 'In-Transit', drops stockout risk from 99.9% to 0%, and turns the badge green in <50 milliseconds!\n"
+        "2. IT & ERP Software (FastAPI /docs): SAP or NetSuite can call our 7 REST APIs directly.\n"
+        "3. Executives (Power BI & Tableau): One-click live CSV/JSON feed tracks budgets and forecast accuracy."
     ))
 
     # Slide 9: Business Impact & ROI
@@ -415,15 +411,14 @@ def build_deck() -> None:
         ("Fast Payback", "Open-source Python/FastAPI stack avoids costly proprietary licensing; payback achieved in < 1 quarter."),
     ], font_size=16)
     _add_notes(s9, (
-        "[12:30 - 14:00 | 90s | Business Impact & Financial ROI]\n"
-        "Let's translate technical execution into enterprise financial impact.\n\n"
-        "On our 10-SKU pilot alone, replacing static buffers with ML-calibrated dynamic safety stock freed $68,243 in working capital "
-        "(~14% reduction in excess inventory) while proactively catching 4 imminent stockouts across $222k of merchandise.\n\n"
-        "Extrapolated conservatively to a mid-sized retail division of 1,000 active SKUs:\n"
-        "- Over $6.8M in freed working capital returned to the balance sheet, plus ~$1.5M/year in holding cost savings at a 22% carrying rate.\n"
-        "- 2% to 4% top-line category revenue recovery by preventing holiday and promotional stockouts.\n"
-        "- Over 60% reduction in manual spreadsheet PO processing effort for supply planners.\n\n"
-        "Built entirely on open-source Python, PyTorch, XGBoost, and FastAPI in Docker—zero per-seat SaaS license fees and payback in <1 quarter."
+        "[12:30 - 14:00 | 1.5 min | Business Value from 10 Products to 1,000 Products]\n"
+        "In our 10-product pilot alone, we freed $68,243 in cash (14% less extra buffer) and caught 4 critical stockouts before paying rush air-freight.\n\n"
+        "Scaled across a 1,000-product retail division:\n"
+        "- $6.8M+ freed cash: Money trapped in extra warehouse cardboard boxes returns to the bank account for company growth.\n"
+        "- $1.5M/year saved in storage costs: Storing, insuring, and cooling extra stock costs ~22%/year—leaner warehouses cut recurring bills.\n"
+        "- 2% to 4% higher holiday sales: Popular items are actually on shelves when shoppers arrive.\n"
+        "- 60%+ less Excel busywork: Turning 28 hours/week of spreadsheet fixing into strategic supplier work.\n\n"
+        "100% open-source Python/FastAPI/Docker stack = zero software license fees and payback in under 3 months."
     ))
 
     # Slide 10: Roadmap & Q&A
@@ -436,14 +431,15 @@ def build_deck() -> None:
         ("Thank You — Questions?", "Repository, Project Report, and Live Swagger API are ready for review."),
     ], font_size=16)
     _add_notes(s10, (
-        "[14:00 - 15:00 | 60s | Roadmap & Closing]\n"
-        "We have structured a low-risk, 8-week rollout to enterprise scale:\n"
-        "- Phase 1 (Complete Today): Tested, Dockerized PoC with 3-model tournament, dynamic reorder engine, Control Tower, BI feed, and CI/CD.\n"
-        "- Phase 2 (Weeks 1–4): Connect live ERP/WMS feeds and scale across all 45 stores using Darts global LightGBM and TFT models in shadow mode.\n"
-        "- Phase 3 (Weeks 5–8): Add stochastic supplier lead-time variance and automated EDI PO dispatch with human-in-the-loop dollar thresholds "
-        "(e.g., auto-execute routine POs under $25k; route larger exceptions to planners).\n\n"
-        "In short: accurate probabilistic ML, rigorous inventory math, and a production-ready microservice architecture. "
-        "Thank you—I'd be happy to take your questions or walk through a live SKU demo."
+        "[14:00 - 15:00 | 1 min | 8-Week Safe Rollout & Summary]\n"
+        "How do we roll this out across the company safely in 8 weeks?\n"
+        "- Phase 1 (Done Today): 10-product pilot built, tested with pytest, live in Docker, connected to Control Tower and Power BI.\n"
+        "- Phase 2 (Weeks 1–4, 'Shadow Mode'): Connect live ERP data across 45 stores. AI runs quietly beside human planners—comparing what AI "
+        "would order vs humans—building 100% team trust.\n"
+        "- Phase 3 (Weeks 5–8, Smart Guardrails): Track late suppliers and auto-send routine orders under $25,000, while larger orders pop up "
+        "for a planner's one-click approval.\n\n"
+        "In one sentence: Stage 1 prepares data, Stage 2 predicts demand, Stage 3 calculates the smartest order, and Stage 4 delivers it live. "
+        "Thank you—happy to take your questions!"
     ))
 
     out_path = DOCS_DIR / "Corporate_Presentation.pptx"
