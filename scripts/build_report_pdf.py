@@ -45,7 +45,7 @@ def build_html() -> str:
         c_rmse = c_row["RMSE"]
         backtest_rows_html += f"""
         <tr>
-          <td><strong>{sku_id}</strong></td>
+          <td class="nowrap"><strong>{sku_id}</strong></td>
           <td>{sku_name}</td>
           <td>{cat}</td>
           <td class="num">{hw_w:.2f}%</td>
@@ -65,7 +65,7 @@ def build_html() -> str:
         )
         reorder_rows_html += f"""
         <tr>
-          <td><strong>{r['sku_id']}</strong></td>
+          <td class="nowrap"><strong>{r['sku_id']}</strong></td>
           <td>{r['sku_name']}</td>
           <td class="num">{int(r['inventory_position']):,}</td>
           <td class="num">{int(r['lead_time_weeks'])}w</td>
@@ -237,6 +237,8 @@ def build_html() -> str:
   }}
   tr:nth-child(even) td {{ background: #f8fafc; }}
   td.num, th.num {{ text-align: right; font-variant-numeric: tabular-nums; }}
+  td.nowrap {{ white-space: nowrap; }}
+  code {{ font-family: Consolas, 'Courier New', monospace; font-size: 8.2pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; color: #0f172a; }}
 
   .pill {{
     display: inline-block;
@@ -433,6 +435,65 @@ def build_html() -> str:
     </tbody>
   </table>
 
+  <h3>2.2 Microservice API Contract &amp; Repository Module Map</h3>
+  <p>
+    The codebase follows strict separation of concerns across data ingestion (<code>src/data/</code>), time-series modeling (<code>src/models/</code>), inventory optimization (<code>src/reorder/</code>), REST delivery (<code>src/api/</code>), and interactive visualization (<code>src/dashboard/</code>). Table 2 summarizes the production FastAPI contract exposed inside the Docker container:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%;">Method</th>
+        <th style="width:32%;">Endpoint Path</th>
+        <th style="width:24%;">Primary Consumer</th>
+        <th style="width:34%;">Functional Behavior &amp; SLA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="pill pill-green">GET</span></td>
+        <td><code>/health</code></td>
+        <td>Docker / Orchestrator</td>
+        <td>Liveness probe returning service status &amp; active SKU count (&lt;5ms).</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-green">GET</span></td>
+        <td><code>/</code></td>
+        <td>Supply Chain Planners</td>
+        <td>Serves interactive HTML/JS/Chart.js Control Tower UI.</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-green">GET</span></td>
+        <td><code>/api/v1/skus</code></td>
+        <td>ERP / Control Tower</td>
+        <td>Returns current on-hand, in-transit, lead time, MOQ &amp; cost snapshot.</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-blue">POST</span></td>
+        <td><code>/api/v1/forecast</code></td>
+        <td>Demand Planning</td>
+        <td>Generates 1–52 wk P10/P50/P90 forecast &amp; model backtest metrics.</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-blue">POST</span></td>
+        <td><code>/api/v1/reorder/evaluate</code></td>
+        <td>Replenishment Engine</td>
+        <td>Computes Dynamic Safety Stock, ROP, EOQ, risk % &amp; PO recommendations.</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-blue">POST</span></td>
+        <td><code>/api/v1/reorder/approve</code></td>
+        <td>Procurement / EDI</td>
+        <td>Approves PO quantity, updates in-transit stock &amp; recalculates risk live.</td>
+      </tr>
+      <tr>
+        <td><span class="pill pill-green">GET</span></td>
+        <td><code>/api/v1/analytics/bi-export</code></td>
+        <td>Power BI / Tableau</td>
+        <td>Streams clean CSV or JSON supply plan feed for executive BI dashboards.</td>
+      </tr>
+    </tbody>
+  </table>
+
   <!-- SECTION 3 -->
   <h2 class="page-break">3. Data Pipeline &amp; Multi-Model Demand Forecasting</h2>
   <h3>3.1 Dataset Schema &amp; Covariate Engineering</h3>
@@ -443,8 +504,8 @@ def build_html() -> str:
   <h3>3.2 Candidate Forecasting Models</h3>
   <ul>
     <li><strong>Holt-Winters Exponential Smoothing (<code>statsmodels</code>):</strong> Captures level, additive linear trend, and 52-week multiplicative annual seasonality; analytical horizon-scaled residual variance generates P10/P90 bounds.</li>
-    <li><strong>XGBoost Autoregressive Regressor (<code>xgboost</code>):</strong> Gradient-boosted decision trees (`n_estimators=160, max_depth=4, lr=0.06`) trained on engineered lags (`1, 2, 4, 52` weeks), rolling means/std (`4, 12` weeks), cyclical Fourier annual harmonics (`sin_52, cos_52`), and exogenous holiday/markdown indicators via recursive multi-step rollouts.</li>
-    <li><strong>PyTorch LSTM Neural Network (<code>torch</code>):</strong> Two-layer stacked LSTM (`hidden_dim=32, dropout=0.15`) trained on 12-week z-normalized sliding windows plus calendar/holiday covariates. At inference, <strong>Monte Carlo Dropout</strong> remains active across 25 stochastic forward passes to construct empirical P10/P50/P90 distributions.</li>
+    <li><strong>XGBoost Autoregressive Regressor (<code>xgboost</code>):</strong> Gradient-boosted decision trees (<code>n_estimators=160, max_depth=4, lr=0.06</code>) trained on engineered lags (<code>1, 2, 4, 52</code> weeks), rolling means/std (<code>4, 12</code> weeks), cyclical Fourier annual harmonics (<code>sin_52, cos_52</code>), and exogenous holiday/markdown indicators via recursive multi-step rollouts.</li>
+    <li><strong>PyTorch LSTM Neural Network (<code>torch</code>):</strong> Two-layer stacked LSTM (<code>hidden_dim=32, dropout=0.15</code>) trained on 12-week z-normalized sliding windows plus calendar/holiday covariates. At inference, <strong>Monte Carlo Dropout</strong> remains active across 25 stochastic forward passes to construct empirical P10/P50/P90 distributions.</li>
   </ul>
 
   <div class="two-col">
